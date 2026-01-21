@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  tg-bot:
+    container_name: tg_referral_bot
+    build: .
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./db.sqlite3:/app/db.sqlite3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
